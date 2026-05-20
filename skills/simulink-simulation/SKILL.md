@@ -19,6 +19,14 @@ Never use `set_param`, `load_system`, or `open_system` to drive simulation — t
 
 If the MATLAB MCP tool is unavailable but the user explicitly asks for real artifacts such as `.slx`, exported figures, or `.mat` results, use local MATLAB execution such as `matlab -batch` as a fallback. Give MATLAB generous timeouts because startup alone can take minutes.
 
+For MATLAB MCP core server v0.9.0 and newer, this personal plugin launcher can pass through optional session/logging settings via environment variables:
+- `MATLAB_SESSION_MODE` -> `--matlab-session-mode`
+- `MATLAB_EXTENSION_FILE` -> `--extension-file`
+- `MATLAB_LOG_FOLDER` -> `--log-folder`
+- `MATLAB_LOG_LEVEL` -> `--log-level`
+
+Keep `MATLAB_SETUP_MATLAB` unset for normal MCP sessions; set it only for a one-time upstream setup run.
+
 ## Setting parameters
 
 Use `SimulationInput` methods to configure the simulation:

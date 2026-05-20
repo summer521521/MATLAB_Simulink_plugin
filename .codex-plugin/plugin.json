@@ -1,37 +1,37 @@
-﻿{
-    "name":  "matlab-simulink-tools",
-    "version":  "0.1.0",
-    "description":  "Public Codex plugin for MATLAB MCP and Simulink modeling, simulation, baseline testing, and profiler analysis workflows.",
-    "author":  {
-                   "name":  "summer521521",
-                   "url":  "https://github.com/summer521521"
-               },
-    "homepage":  "https://github.com/summer521521/MATLAB_Simulink_plugin",
-    "repository":  "https://github.com/summer521521/MATLAB_Simulink_plugin",
-    "license":  "MIT",
-    "keywords":  [
-                     "codex",
-                     "mcp",
-                     "matlab",
-                     "simulink"
-                 ],
-    "skills":  "./skills/",
-    "mcpServers":  "./.mcp.json",
-    "interface":  {
-                      "displayName":  "MATLAB Simulink Tools",
-                      "shortDescription":  "Use MATLAB MCP with Simulink skills.",
-                      "longDescription":  "Packages a local MATLAB MCP launcher with Simulink skills for model interaction, simulation, baseline tests, and profiler analysis.",
-                      "developerName":  "summer521521",
-                      "category":  "Productivity",
-                      "capabilities":  [
-                                           "Interactive",
-                                           "Write"
-                                       ],
-                      "defaultPrompt":  [
-                                            "Inspect the open Simulink model.",
-                                            "Run this model with SimulationInput.",
-                                            "Analyze Simulink profiler results."
-                                        ],
-                      "brandColor":  "#2563EB"
-                  }
+{
+  "name": "matlab-simulink-tools",
+  "version": "0.1.1",
+  "description": "Personal Codex plugin for MATLAB MCP and Simulink modeling, simulation, baseline testing, and profiler analysis workflows.",
+  "author": {
+    "name": "summer521521",
+    "url": "https://github.com/summer521521"
+  },
+  "homepage": "https://github.com/summer521521/codex-personal-plugins",
+  "repository": "https://github.com/summer521521/codex-personal-plugins",
+  "license": "UNLICENSED",
+  "keywords": [
+    "codex",
+    "mcp",
+    "matlab",
+    "simulink"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MATLAB Simulink Tools",
+    "shortDescription": "Use MATLAB MCP with Simulink skills.",
+    "longDescription": "Packages a local MATLAB MCP launcher with Simulink skills for model interaction, simulation, baseline tests, and profiler analysis.",
+    "developerName": "summer521521",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Inspect the open Simulink model.",
+      "Run this model with SimulationInput.",
+      "Analyze Simulink profiler results."
+    ],
+    "brandColor": "#2563EB"
+  }
 }
