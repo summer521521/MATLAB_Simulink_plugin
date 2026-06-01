@@ -22,8 +22,13 @@ If the MATLAB MCP tool is unavailable but the user explicitly asks for real arti
 For MATLAB MCP core server v0.9.0 and newer, this personal plugin launcher can pass through optional session/logging settings via environment variables:
 - `MATLAB_SESSION_MODE` -> `--matlab-session-mode`
 - `MATLAB_EXTENSION_FILE` -> `--extension-file`
+- `MATLAB_EXTENSION_FILES` -> repeated `--extension-file` values, separated by the OS path separator (`;` on Windows)
 - `MATLAB_LOG_FOLDER` -> `--log-folder`
 - `MATLAB_LOG_LEVEL` -> `--log-level`
+
+MATLAB MCP core server v0.9.2 improves `--initialize-matlab-on-startup=true` so the MCP server is not blocked while MATLAB starts, and fixes `shareMATLABSession()` failures on Windows. Keep the launcher default lazy startup unless the user explicitly wants startup-time initialization.
+
+MATLAB MCP core server v0.10.0 makes `auto` the default session mode. Leave `MATLAB_SESSION_MODE` unset for normal use, set it to `existing` only when the user has run `shareMATLABSession()` in the target MATLAB session, and use multiple extension files only when the current MCP server exposes those custom tools.
 
 Keep `MATLAB_SETUP_MATLAB` unset for normal MCP sessions; set it only for a one-time upstream setup run.
 
