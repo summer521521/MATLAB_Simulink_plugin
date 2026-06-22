@@ -1,7 +1,7 @@
 {
   "name": "matlab-simulink-tools",
-  "version": "0.1.3",
-  "description": "Personal Codex plugin for MATLAB MCP and Simulink modeling, simulation, baseline testing, and profiler analysis workflows.",
+  "version": "0.1.4",
+  "description": "Personal Codex plugin for MATLAB MCP Server and Simulink modeling, simulation, baseline testing, and profiler analysis workflows.",
   "author": {
     "name": "summer521521",
     "url": "https://github.com/summer521521"
@@ -19,8 +19,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MATLAB Simulink Tools",
-    "shortDescription": "Use MATLAB MCP with Simulink skills.",
-    "longDescription": "Packages a local MATLAB MCP launcher with Simulink skills for model interaction, simulation, baseline tests, and profiler analysis.",
+    "shortDescription": "Use MATLAB MCP Server with Simulink skills.",
+    "longDescription": "Packages a local MATLAB MCP Server launcher with Simulink skills for model interaction, simulation, baseline tests, and profiler analysis.",
     "developerName": "summer521521",
     "category": "Productivity",
     "capabilities": [

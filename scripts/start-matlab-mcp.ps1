@@ -18,6 +18,52 @@ function Assert-Path([string]$Name, [string]$PathValue, [string]$PathType) {
   }
 }
 
+function Find-MatlabMcpExecutable([string]$Directory) {
+  if ([string]::IsNullOrWhiteSpace($Directory)) {
+    return $null
+  }
+  if (-not (Test-Path -LiteralPath $Directory -PathType Container)) {
+    Fail "MATLAB_MCP_HOME does not exist: $Directory"
+  }
+
+  $candidateNames = @(
+    "matlab-mcp-server-windows-x64.exe",
+    "matlab-mcp-core-server-win64.exe"
+  )
+  foreach ($name in $candidateNames) {
+    $candidate = Join-Path $Directory $name
+    if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+      return $candidate
+    }
+  }
+
+  Fail "MATLAB MCP executable was not found in MATLAB_MCP_HOME: $Directory"
+}
+
+function Resolve-MatlabMcpExecutable {
+  if (-not [string]::IsNullOrWhiteSpace($env:MATLAB_MCP_EXE)) {
+    Assert-Path "MATLAB_MCP_EXE" $env:MATLAB_MCP_EXE "Leaf"
+    return $env:MATLAB_MCP_EXE
+  }
+
+  if (-not [string]::IsNullOrWhiteSpace($env:MATLAB_MCP_HOME)) {
+    return Find-MatlabMcpExecutable $env:MATLAB_MCP_HOME
+  }
+
+  $userExe = [Environment]::GetEnvironmentVariable("MATLAB_MCP_EXE", "User")
+  if (-not [string]::IsNullOrWhiteSpace($userExe)) {
+    Assert-Path "MATLAB_MCP_EXE" $userExe "Leaf"
+    return $userExe
+  }
+
+  $userHome = [Environment]::GetEnvironmentVariable("MATLAB_MCP_HOME", "User")
+  if (-not [string]::IsNullOrWhiteSpace($userHome)) {
+    return Find-MatlabMcpExecutable $userHome
+  }
+
+  Fail "MATLAB MCP executable was not found. Set MATLAB_MCP_EXE or MATLAB_MCP_HOME."
+}
+
 function Add-ExtensionFileArguments([string]$Name, [string]$PathList) {
   if ([string]::IsNullOrWhiteSpace($PathList)) {
     return
@@ -34,8 +80,7 @@ function Add-ExtensionFileArguments([string]$Name, [string]$PathList) {
   }
 }
 
-$mcpExe = $env:MATLAB_MCP_EXE
-Assert-Path "MATLAB_MCP_EXE" $mcpExe "Leaf"
+$mcpExe = Resolve-MatlabMcpExecutable
 
 $arguments = @()
 
@@ -78,7 +123,7 @@ if ($env:MATLAB_SETUP_MATLAB -eq "true") {
 }
 
 if ($Check) {
-  Write-Output "OK: MATLAB_MCP_EXE"
+  Write-Output "OK: MATLAB_MCP_EXE=$mcpExe"
   if (-not [string]::IsNullOrWhiteSpace($env:MATLAB_ROOT)) { Write-Output "OK: MATLAB_ROOT" }
   if (-not [string]::IsNullOrWhiteSpace($env:MATLAB_INITIAL_WORKING_FOLDER)) { Write-Output "OK: MATLAB_INITIAL_WORKING_FOLDER" }
   if (-not [string]::IsNullOrWhiteSpace($env:MATLAB_EXTENSION_FILE)) { Write-Output "OK: MATLAB_EXTENSION_FILE" }
